@@ -3,7 +3,7 @@
 Deterministic SVG identicons from any string, with several visual engines. Three layers share one renderer:
 
 - **identicon-core** — pure Rust SVG engine
-- **identicon-wasm** — browser bindings (`wasm-bindgen`)
+- **identicon-wasm** — browser bindings (`@janus-iam/identicon-wasm`)
 - **identicon-api** — Axum HTTP service
 
 ## Quick start
@@ -62,44 +62,21 @@ let svg = identicon_core::render_identicon_with_options("alice", &opts).unwrap()
 
 ### WebAssembly
 
-`wasm-pack` writes the npm package under `crates/identicon-wasm/pkg/` (gitignored). Metadata comes from `crates/identicon-wasm/Cargo.toml`.
+After a release, install from the npm registry as [`@janus-iam/identicon-wasm`](https://www.npmjs.com/package/@janus-iam/identicon-wasm).
 
 ```bash
-wasm-pack build crates/identicon-wasm --target web --release
+bun add @janus-iam/identicon-wasm
 ```
 
 ```javascript
-import init, { render_identicon } from "./crates/identicon-wasm/pkg/identicon_wasm.js";
-
-await init();
-document.body.innerHTML = render_identicon("alice");
-```
-
-After a release, install from the npm registry as `identicon-wasm` (the generated package name).
-
-```bash
-bun add identicon-wasm
-```
-
-```javascript
-import init, { render_identicon } from "identicon-wasm";
+import init, { render_identicon } from "@janus-iam/identicon-wasm";
 ```
 
 ### Releases
 
-Use the unified [Release](.github/workflows/release.yml) workflow (Actions → **Release** → **Run workflow**). Pass a semver **without** the leading `v` (e.g. `0.1.12`). It will:
-
-1. Publish `@janus-iam/identicon-wasm@{version}` to npm ([wasm-package.yml](.github/workflows/wasm-package.yml), OIDC trusted publishing — no `NPM_TOKEN`)
-2. Build and push the Docker image with tags `{version}`, major/minor, `latest`, and sha ([docker.yml](.github/workflows/docker.yml))
-3. Optionally create a GitHub Release
-
 ```bash
 gh workflow run Release.yml --ref main -f version=0.1.12 -f create_github_release=true
 ```
-
-You can also run **WASM package** or **Docker** alone with a `version` input for a partial republish.
-
-**If npm publish returns 404**, check npm **Trusted publishing** for `@janus-iam/identicon-wasm`:
 
 | npm field | Must be |
 |-----------|---------|
