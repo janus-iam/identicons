@@ -12,11 +12,19 @@ Deterministic SVG identicons from any string, with several visual engines. Three
 
 ```bash
 cargo run -p identicon-api
-curl -i http://localhost:3000/
-curl -i http://localhost:3000/v1/alice
-curl http://localhost:3000/v1/alice?size=128&theme=nord&animated=true
-curl http://localhost:3000/v1/alice?engine=crest&theme=nord
+curl -i http://localhost:3000/v1/alice?size=128&theme=nord&animated=true
 ```
+
+The API serves `image/svg+xml` with a year-long immutable cache. Environments: `PORT` (default `3000`), `RUST_LOG`.
+
+| Route | Description |
+|-------|-------------|
+| `GET /v1/{input}` | SVG identicon (`?size`, `?theme`, `?engine`, `?background`, `?animated`) |
+| `GET /` | HTML gallery comparing engines and themes |
+| `GET /api-docs/openapi.json` | OpenAPI 3 schema ([utoipa](https://docs.rs/utoipa)) |
+| `GET /swagger-ui/` | Interactive Swagger UI |
+| `GET /health` | `{"status":"ok"}` |
+| `GET /metrics` | Prometheus text (`identicon_requests_total`, `identicon_render_duration_seconds`, `identicon_svg_size_bytes`) |
 
 ### Container
 
@@ -25,26 +33,7 @@ podman build -t janus-identicon-api -f crates/identicon-api/Containerfile .
 podman run --rm -p 3000:3000 janus-identicon-api
 ```
 
-The [Containerfile](crates/identicon-api/Containerfile) uses a multi-stage build and a distroless non-root runtime image.
-
-Responses are `image/svg+xml` with `Cache-Control: public, immutable, max-age=31536000`.
-
-Environment:
-
-- `PORT` — listen port (default `3000`)
-- `RUST_LOG` — tracing filter (default `identicon_api=info,tower_http=info`)
-
-API:
-
-- `GET /v1/{input}` — SVG identicon (`?size`, `?theme`, `?engine`, `?background`, `?animated`)
-- `GET /` — HTML gallery comparing engines and themes
-- `GET /api-docs/openapi.json` — OpenAPI 3 schema ([utoipa](https://docs.rs/utoipa))
-- `GET /swagger-ui/` — interactive Swagger UI for the schema
-
-Observability (unversioned):
-
-- `GET /health` — `{"status":"ok"}`
-- `GET /metrics` — Prometheus text (`identicon_requests_total`, `identicon_render_duration_seconds`, `identicon_svg_size_bytes`)
+Uses a multi-stage build with a distroless non-root runtime image.
 
 ### Rust library
 
@@ -77,14 +66,6 @@ import init, { render_identicon } from "@janus-iam/identicon-wasm";
 ```bash
 gh workflow run Release.yml --ref main -f version=0.1.12 -f create_github_release=true
 ```
-
-| npm field | Must be |
-|-----------|---------|
-| Repository | `janus-iam/janus-identicons` |
-| Workflow filename | `wasm-package.yml` (not the workflow display name; must stay this file even when called from Release) |
-| Environment | empty, unless you add `environment: …` to the `publish` job in the workflow |
-
-Local `npm publish` still needs `npm login` and membership in the `@janus-iam` org (404 locally usually means no scope access, not missing OIDC).
 
 ## Input rules
 
