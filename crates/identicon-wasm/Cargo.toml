@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 description = "WebAssembly bindings for Janus identicons"
-repository = "https://github.com/janus-iam/janus-identicons"
+repository = "git+https://github.com/janus-iam/identicons.git"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
