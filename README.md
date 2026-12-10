@@ -64,7 +64,7 @@ import init, { render_identicon } from "@janus-iam/identicon-wasm";
 ### Releases
 
 ```bash
-gh workflow run Release.yml --ref main -f version=0.1.12 -f create_github_release=true
+gh workflow run release.yml --ref main -f version=0.1.12 -f create_github_release=true
 ```
 
 ## Input rules
