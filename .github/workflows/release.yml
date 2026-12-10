@@ -26,6 +26,9 @@ jobs:
         outputs:
             version: ${{ steps.resolve.outputs.version }}
         steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
             - name: Resolve version
               id: resolve
               env:
@@ -35,8 +38,19 @@ jobs:
                     echo "::error::Invalid version '$VERSION' (expected semver without leading v, e.g. 0.1.12)"
                     exit 1
                   fi
+
+                  CARGO_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+                  if [ -z "$CARGO_VERSION" ]; then
+                    echo "::error::Could not read workspace version from Cargo.toml"
+                    exit 1
+                  fi
+                  if [ "$VERSION" != "$CARGO_VERSION" ]; then
+                    echo "::error::Dispatch version '$VERSION' does not match Cargo.toml workspace version '$CARGO_VERSION'. Bump [workspace.package].version first, then re-run."
+                    exit 1
+                  fi
+
                   echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-                  echo "Releasing $VERSION"
+                  echo "Releasing $VERSION (matches Cargo.toml)"
 
     wasm:
         needs: version
