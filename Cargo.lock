@@ -412,7 +412,7 @@ dependencies = [
 
 [[package]]
 name = "identicon-api"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "axum",
  "blake3",
@@ -431,7 +431,7 @@ dependencies = [
 
 [[package]]
 name = "identicon-core"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "blake3",
  "rand_xoshiro",
@@ -440,7 +440,7 @@ dependencies = [
 
 [[package]]
 name = "identicon-wasm"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "identicon-core",
  "wasm-bindgen",
