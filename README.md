@@ -6,6 +6,16 @@ Deterministic SVG identicons from any string, with several visual engines. Three
 - **identicon-wasm** — browser bindings (`@janus-iam/identicon-wasm`)
 - **identicon-api** — Axum HTTP service
 
+## Example
+
+![Identicon generated from alice using the ribbon engine and aurora theme](assets/identicon-alice.svg)
+
+This SVG was rendered from `alice` with the `ribbon` engine and `aurora` theme. The same input and options produce the same image.
+
+```text
+GET /v1/alice?size=256&engine=ribbon&theme=aurora
+```
+
 ## Quick start
 
 ### HTTP API
