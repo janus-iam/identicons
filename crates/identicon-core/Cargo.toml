@@ -9,4 +9,4 @@ description = "Deterministic SVG identicon generator with several visual engines
 [dependencies]
 blake3 = "1"
 rand_xoshiro = "0.8"
-smallvec = "1"
+smallvec = "2"
