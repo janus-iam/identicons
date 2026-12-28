@@ -11,9 +11,9 @@ pub fn smooth_blob_path(
     point_count: usize,
     curve_strength: f32,
     perturbations: &[f32],
-) -> SmallVec<[Point; POINTS_CAPACITY]> {
+) -> SmallVec<Point, POINTS_CAPACITY> {
     let n = point_count.clamp(6, POINTS_CAPACITY);
-    let mut pts: SmallVec<[Point; POINTS_CAPACITY]> = SmallVec::new();
+    let mut pts: SmallVec<Point, POINTS_CAPACITY> = SmallVec::new();
 
     for i in 0..n {
         let theta = (i as f32 / n as f32) * std::f32::consts::TAU;
